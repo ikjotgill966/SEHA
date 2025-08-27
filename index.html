@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEHA Digital Health Ventures - Transform Healthcare for 150 Million Lives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --seha-blue: #1B5E9B;
+            --seha-light-blue: #3498db;
+            --seha-gold: #F4B942;
+            --success-green: #27ae60;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --gradient-primary: linear-gradient(135deg, #1B5E9B 0%, #3498db 100%);
+            --gradient-gold: linear-gradient(135deg, #F4B942 0%, #f39c12 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--seha-blue);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--seha-blue);
+        }
+
+        /* Hero Section Enhanced */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--gradient-primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: rotate(30deg);
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: rotate(30deg) translateY(0); }
+            100% { transform: rotate(30deg) translateY(-100px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(244, 185, 66, 0.2);
+            color: var(--seha-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            max-width: 800px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--seha-gold);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .stat-sublabel {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--seha-blue);
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            text-align: center;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--seha-gold);
+        }
+
+        /* Vision Section */
+        .vision-section {
+            background: var(--bg-light);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .vision-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .vision-quote {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--seha-blue);
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--seha-blue);
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: bold;
+        }
+
+        /* Life Stories Section */
+        .stories-section {
+            background: white;
+            padding: 6rem 2rem;
+        }
+
+        .story-card {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: var(--seha-gold);
+            opacity: 0.2;
+        }
+
+        .story-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .story-persona {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .story-details h4 {
+            color: var(--seha-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .story-details p {
+            color: var(--text-light);
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-impact {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .impact-metric {
+            flex: 1;
+        }
+
+        .impact-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--seha-gold);
+        }
+
+        .impact-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        /* Comprehensive Features Section */
+        .comprehensive-features {
+            background: var(--bg-light);
+            padding: 6rem 2rem;
+        }
+
+        .feature-category {
+            margin: 4rem 0;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .category-title {
+            flex: 1;
+        }
+
+        .category-title h3 {
+            font-size: 2rem;
+            color: var(--seha-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-title p {
+            color: var(--text-light);
+        }
+
+        .feature-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .detail-card h4 {
+            color: var(--seha-blue);
+            margin-bottom: 1rem;
+        }
+
+        .metric-highlight {
+            display: inline-block;
+            background: var(--seha-gold);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0.2rem;
+        }
+
+        /* Financial Impact Visual */
+        .financial-visual {
+            background: white;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin: 3rem 0;
+        }
+
+        .roi-calculator {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .roi-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+        }
+
+        .roi-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--seha-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .roi-label {
+            color: var(--text-light);
+        }
+
+        /* Partnership Section */
+        .partnership-section {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 6rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .partnership-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .partnership-badge {
+            display: inline-block;
+            background: rgba(244, 185, 66, 0.2);
+            color: var(--seha-gold);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .partnership-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .partnership-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .revenue-stream {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+        }
+
+        .revenue-stream h5 {
+            color: var(--seha-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Interactive Demo Enhanced */
+        .demo-showcase {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .demo-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .demo-item:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Timeline Visual */
+        .timeline-visual {
+            position: relative;
+            padding: 4rem 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--gradient-primary);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            margin: 0 2rem;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: var(--seha-gold);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 5px rgba(244, 185, 66, 0.2);
+        }
+
+        /* CTA Section Enhanced */
+        .cta-section {
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+            border-radius: 40px;
+            margin: 5rem auto;
+            max-width: 1400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--seha-gold);
+            color: var(--seha-blue);
+            box-shadow: 0 10px 30px rgba(244, 185, 66, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(244, 185, 66, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                SEHA Digital Health Ventures
+            </div>
+            <ul class="nav-links">
+                <li><a href="#vision">Vision</a></li>
+                <li><a href="#transform">Transformation</a></li>
+                <li><a href="#features">Capabilities</a></li>
+                <li><a href="#stories">Impact Stories</a></li>
+                <li><a href="#comprehensive">Full Solution</a></li>
+                <li><a href="#financial">Investment</a></li>
+                <li><a href="#partnership">Partnership</a></li>
+                <li><a href="#decision">Decision</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="vision">
+        <div class="hero-content">
+            <div class="hero-badge">🏆 UAE's First Population-Scale Healthcare AI</div>
+            <h1>Beyond Digital Transformation:<br>Building a Healthcare Legacy</h1>
+            <p class="hero-subtitle">Join us in creating the world's most advanced WhatsApp healthcare AI platform that speaks 15+ languages, predicts health issues 6 months in advance, and transforms 150 million lives across the Gulf</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">150M</div>
+                    <div class="stat-label">Lives Transformed</div>
+                    <div class="stat-sublabel">Entire GCC population served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">No-Show Reduction Rate</div>
+                    <div class="stat-sublabel">Saving AED 187M annually</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">90%+</div>
+                    <div class="stat-label">Patient Satisfaction Score</div>
+                    <div class="stat-sublabel">From current 86%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">673%</div>
+                    <div class="stat-label">Return on Investment</div>
+                    <div class="stat-sublabel">Over 5 years</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section" id="transform">
+        <div class="vision-content">
+            <h2 class="section-title">The Vision That Changes Everything</h2>
+            <p class="section-subtitle">From treating illness to preventing it, from serving patients to empowering them</p>
+            
+            <div class="vision-quote">
+                "Imagine a grandmother in rural UAE checking her diabetes through WhatsApp in Arabic, 
+                a construction worker getting health advice in Bengali at 2 AM, 
+                and a busy executive managing her family's health in one app. 
+                This isn't the future - it's what we're building today."
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Universal Healthcare Access</h3>
+                    <p class="feature-description">Breaking down every barrier - language, location, literacy, and time</p>
+                    <ul class="feature-list">
+                        <li>24/7 availability in 15+ native languages</li>
+                        <li>Voice interactions for low-literacy users</li>
+                        <li>Video consultations for remote areas</li>
+                        <li>One-tap emergency assistance</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🔮</div>
+                    <h3 class="feature-title">Predictive Health Revolution</h3>
+                    <p class="feature-description">Preventing illness before symptoms appear</p>
+                    <ul class="feature-list">
+                        <li>6-month advance health predictions</li>
+                        <li>40% reduction in emergency visits</li>
+                        <li>Personalized prevention plans</li>
+                        <li>Family health risk assessments</li>
+                    </ul>
+                </div>
+                
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">❤️</div>
+                    <h3 class="feature-title">Humanized Digital Care</h3>
+                    <p class="feature-description">Technology with empathy, efficiency with compassion</p>
+                    <ul class="feature-list">
+                        <li>Culturally sensitive health advice</li>
+                        <li>Mental health support 24/7</li>
+                        <li>Companion for chronic patients</li>
+                        <li>Celebrating health milestones</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life-Changing Stories -->
+    <section class="stories-section" id="stories">
+        <h2 class="section-title">Real Lives, Real Transformation</h2>
+        <p class="section-subtitle">How SEHA's WhatsApp AI will change lives across every demographic</p>
+        
+        <div class="story-card animate-on-scroll">
+            <div class="story-content">
+                <div class="story-persona">
+                    <div class="story-avatar">👵</div>
+                    <div class="story-details">
+                        <h4>Fatima, 68, Emirati Grandmother</h4>
+                        <p>Diabetes patient living in Al Dhafra</p>
+                    </div>
+                </div>
+                <div class="story-text">
+                    "Before: Traveled 2 hours monthly for checkups, often forgot medications, HbA1c at 9.5%<br><br>
+                    After: Daily WhatsApp check-ins in Arabic, automatic prescription refills delivered home, virtual consultations with specialists. Her HbA1c dropped to 6.8% in 6 months. Her grandchildren set up the app in minutes."
+                </div>
+                <div class="story-impact">
+                    <div class="impact-metric">
+                        <div class="impact-number">75%</div>
+                        <div class="impact-label">Fewer Hospital Visits</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">28%</div>
+                        <div class="impact-label">HbA1c Improvement</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">100%</div>
+                        <div class="impact-label">Medication Adherence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="story-card animate-on-scroll">
+            <div class="story-content">
+                <div class="story-persona">
+                    <div class="story-avatar">👷</div>
+                    <div class="story-details">
+                        <h4>Rajesh, 35, Construction Worker</h4>
+                        <p>Hypertension patient from India</p>
+                    </div>
+                </div>
+                <div class="story-text">
+                    "Before: Skipped appointments due to work, couldn't understand English prescriptions, BP uncontrolled at 160/100<br><br>
+                    After: Gets health advice in Hindi at 5 AM before work, photo-based BP monitoring, work-site medication delivery. BP now stable at 125/80. His employer loves the 60% reduction in sick days."
+                </div>
+                <div class="story-impact">
+                    <div class="impact-metric">
+                        <div class="impact-number">22%</div>
+                        <div class="impact-label">BP Reduction</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">60%</div>
+                        <div class="impact-label">Less Sick Leave</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">AED 2</div>
+                        <div class="impact-label">Cost per Consultation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="story-card animate-on-scroll">
+            <div class="story-content">
+                <div class="story-persona">
+                    <div class="story-avatar">👶</div>
+                    <div class="story-details">
+                        <h4>Sarah, 28, New Mother</h4>
+                        <p>First-time parent, works in banking</p>
+                    </div>
+                </div>
+                <div class="story-text">
+                    "Before: Anxious about baby's health, frequent unnecessary ER visits, confused by conflicting advice<br><br>
+                    After: 24/7 pediatric guidance, photo-based rash assessment, vaccination reminders, breastfeeding support group. Connected with 500+ mothers. Reduced ER visits by 80%, increased confidence 100%."
+                </div>
+                <div class="story-impact">
+                    <div class="impact-metric">
+                        <div class="impact-number">80%</div>
+                        <div class="impact-label">Fewer ER Visits</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">100%</div>
+                        <div class="impact-label">Vaccination Compliance</div>
+                    </div>
+                    <div class="impact-metric">
+                        <div class="impact-number">24/7</div>
+                        <div class="impact-label">Support Access</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comprehensive Features Section -->
+    <section class="comprehensive-features" id="comprehensive">
+        <h2 class="section-title">Every Feature That Transforms Healthcare</h2>
+        <p class="section-subtitle">The most comprehensive healthcare AI platform ever built</p>
+        
+        <!-- Patient Experience Features -->
+        <div class="feature-category">
+            <div class="category-header">
+                <div class="category-icon">🏥</div>
+                <div class="category-title">
+                    <h3>Patient Experience Revolution</h3>
+                    <p>Making healthcare as easy as messaging a friend</p>
+                </div>
+            </div>
+            
+            <div class="feature-details">
+                <div class="detail-card">
+                    <h4>🗓️ Smart Appointment System</h4>
+                    <ul class="feature-list">
+                        <li>Book in <span class="metric-highlight">2 minutes</span> vs 20 minutes on phone</li>
+                        <li>AI suggests best time based on traffic/weather</li>
+                        <li>Automatic rescheduling for emergencies</li>
+                        <li>Family appointment bundling</li>
+                        <li>Waitlist management with <span class="metric-highlight">30-minute</span> notifications</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🔬 Lab Results Revolution</h4>
+                    <ul class="feature-list">
+                        <li>Results in <span class="metric-highlight">15 seconds</span> after lab completion</li>
+                        <li>AI explains in simple terms + native language</li>
+                        <li>Trend analysis over time with graphs</li>
+                        <li>Automatic doctor alerts for critical values</li>
+                        <li>One-tap to book follow-up if needed</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>💊 Medication Excellence</h4>
+                    <ul class="feature-list">
+                        <li>Photo-based prescription renewal</li>
+                        <li>Delivery to home/office in <span class="metric-highlight">4 hours</span></li>
+                        <li>Smart reminders based on meal times</li>
+                        <li>Drug interaction warnings</li>
+                        <li><span class="metric-highlight">80% improvement</span> in adherence</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🚨 Emergency Triage AI</h4>
+                    <ul class="feature-list">
+                        <li>Symptom assessment in <span class="metric-highlight">60 seconds</span></li>
+                        <li>GPS-based nearest facility routing</li>
+                        <li>Ambulance dispatch integration</li>
+                        <li>Real-time ER wait times</li>
+                        <li>Alternative care options (pharmacy/clinic)</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🌐 True Multilingual Support</h4>
+                    <ul class="feature-list">
+                        <li><span class="metric-highlight">15+ languages</span>: Arabic, English, Hindi, Urdu, Malayalam, Tagalog, Bengali, Tamil, Chinese, Russian, French, Farsi</li>
+                        <li>Voice messages in all languages</li>
+                        <li>Medical terms explained simply</li>
+                        <li>Cultural dietary advice</li>
+                        <li><span class="metric-highlight">100% population</span> coverage</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🔒 Insurance Simplification</h4>
+                    <ul class="feature-list">
+                        <li>Real-time eligibility in <span class="metric-highlight">5 seconds</span></li>
+                        <li>Pre-authorization while you wait</li>
+                        <li>Co-pay calculator before visit</li>
+                        <li>Claims tracking with updates</li>
+                        <li>Annual benefit usage dashboard</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Clinical Excellence Features -->
+        <div class="feature-category">
+            <div class="category-header">
+                <div class="category-icon">⚕️</div>
+                <div class="category-title">
+                    <h3>Clinical Excellence & Chronic Care</h3>
+                    <p>Managing health conditions like never before</p>
+                </div>
+            </div>
+            
+            <div class="feature-details">
+                <div class="detail-card">
+                    <h4>🩺 Diabetes Command Center</h4>
+                    <ul class="feature-list">
+                        <li>Glucose tracking via photo/device sync</li>
+                        <li>AI meal suggestions based on readings</li>
+                        <li>Foot care reminders with photo monitoring</li>
+                        <li>HbA1c predictions and coaching</li>
+                        <li><span class="metric-highlight">35% improvement</span> in control rates</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>❤️ Cardiac Care Suite</h4>
+                    <ul class="feature-list">
+                        <li>BP monitoring with <span class="metric-highlight">3x daily</span> reminders</li>
+                        <li>ECG interpretation via smartwatch</li>
+                        <li>Chest pain severity assessment</li>
+                        <li>Post-surgery recovery tracking</li>
+                        <li>Diet plans for cholesterol control</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🧠 Mental Health Support</h4>
+                    <ul class="feature-list">
+                        <li><span class="metric-highlight">24/7 crisis</span> support in all languages</li>
+                        <li>Mood tracking with AI insights</li>
+                        <li>Meditation/breathing exercises</li>
+                        <li>Therapist matching and booking</li>
+                        <li>Anonymous support groups</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🤰 Women's Health Journey</h4>
+                    <ul class="feature-list">
+                        <li>Pregnancy week-by-week guidance</li>
+                        <li>Contraction timer with hospital alerts</li>
+                        <li>Breastfeeding support <span class="metric-highlight">24/7</span></li>
+                        <li>Fertility tracking and advice</li>
+                        <li>Menopause symptom management</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>👶 Pediatric Care Assistant</h4>
+                    <ul class="feature-list">
+                        <li>Vaccination schedules with reminders</li>
+                        <li>Growth milestone tracking</li>
+                        <li>Fever/rash photo assessment</li>
+                        <li>Nutrition advice by age</li>
+                        <li><span class="metric-highlight">80% reduction</span> in unnecessary ER visits</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🎗️ Oncology Support System</h4>
+                    <ul class="feature-list">
+                        <li>Chemotherapy side effect management</li>
+                        <li>Pain scale daily tracking</li>
+                        <li>Nutrition during treatment</li>
+                        <li>Emotional support resources</li>
+                        <li>Clinical trial matching</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Predictive & Preventive Features -->
+        <div class="feature-category">
+            <div class="category-header">
+                <div class="category-icon">🔮</div>
+                <div class="category-title">
+                    <h3>Predictive Analytics & Prevention</h3>
+                    <p>Stopping illness before it starts</p>
+                </div>
+            </div>
+            
+            <div class="feature-details">
+                <div class="detail-card">
+                    <h4>📊 Health Risk Prediction</h4>
+                    <ul class="feature-list">
+                        <li><span class="metric-highlight">6-month advance</span> warning for diabetes</li>
+                        <li>Heart disease risk calculator</li>
+                        <li>Stroke prediction algorithm</li>
+                        <li>Cancer screening reminders</li>
+                        <li>Kidney disease early detection</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🏃 Lifestyle Optimization</h4>
+                    <ul class="feature-list">
+                        <li>Personalized exercise plans</li>
+                        <li>Meal planning for health goals</li>
+                        <li>Sleep quality improvement tips</li>
+                        <li>Stress reduction techniques</li>
+                        <li><span class="metric-highlight">10,000 steps</span> challenge groups</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🧬 Genomic Integration</h4>
+                    <ul class="feature-list">
+                        <li>UAE Genome Project connection</li>
+                        <li>Genetic risk assessments</li>
+                        <li>Personalized medication selection</li>
+                        <li>Family planning guidance</li>
+                        <li>Rare disease identification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Operational Excellence Features -->
+        <div class="feature-category">
+            <div class="category-header">
+                <div class="category-icon">⚡</div>
+                <div class="category-title">
+                    <h3>Operational Excellence</h3>
+                    <p>Making SEHA the most efficient healthcare system globally</p>
+                </div>
+            </div>
+            
+            <div class="feature-details">
+                <div class="detail-card">
+                    <h4>📉 No-Show Elimination</h4>
+                    <ul class="feature-list">
+                        <li>AI predicts no-shows <span class="metric-highlight">7 days ahead</span></li>
+                        <li>Weather-based rescheduling</li>
+                        <li>Transportation assistance offers</li>
+                        <li>Smart overbooking algorithm</li>
+                        <li><span class="metric-highlight">75% reduction</span> = AED 20M saved</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🏥 ED Decongestion</h4>
+                    <ul class="feature-list">
+                        <li>Pre-arrival symptom collection</li>
+                        <li>Alternative care routing</li>
+                        <li>Real-time wait updates</li>
+                        <li>Fast-track identification</li>
+                        <li><span class="metric-highlight">50% reduction</span> in wait times</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>💰 Cost Optimization</h4>
+                    <ul class="feature-list">
+                        <li><span class="metric-highlight">AED 2</span> per interaction vs AED 45 call</li>
+                        <li>Automated insurance verification</li>
+                        <li>Reduced readmission rates</li>
+                        <li>Preventive care emphasis</li>
+                        <li>Efficient resource allocation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Staff Empowerment Features -->
+        <div class="feature-category">
+            <div class="category-header">
+                <div class="category-icon">👥</div>
+                <div class="category-title">
+                    <h3>Healthcare Heroes Support</h3>
+                    <p>Empowering 7,500+ staff to deliver excellence</p>
+                </div>
+            </div>
+            
+            <div class="feature-details">
+                <div class="detail-card">
+                    <h4>📅 Smart Workforce Management</h4>
+                    <ul class="feature-list">
+                        <li>Shift swapping in <span class="metric-highlight">30 seconds</span></li>
+                        <li>Emergency staffing alerts</li>
+                        <li>Leave management system</li>
+                        <li>Overtime tracking</li>
+                        <li>Skills-based assignments</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>📚 Continuous Learning</h4>
+                    <ul class="feature-list">
+                        <li>Daily medical updates</li>
+                        <li>Certification reminders</li>
+                        <li>Training video library</li>
+                        <li>Policy change notifications</li>
+                        <li><span class="metric-highlight">15 languages</span> for diverse staff</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h4>🤝 Staff Wellbeing</h4>
+                    <ul class="feature-list">
+                        <li>Burnout prevention monitoring</li>
+                        <li>Mental health support</li>
+                        <li>Achievement recognition</li>
+                        <li>Peer support groups</li>
+                        <li><span class="metric-highlight">30% productivity</span> improvement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Impact Section -->
+    <section id="financial">
+        <h2 class="section-title">Transform Investment into Healthcare Empire</h2>
+        <p class="section-subtitle">Every dirham invested returns sevenfold while saving lives</p>
+        
+        <div class="financial-visual">
+            <h3 style="text-align: center; font-size: 2rem; color: var(--seha-blue); margin-bottom: 2rem;">
+                Complete Investment & Return Analysis
+            </h3>
+            
+            <div class="roi-calculator">
+                <div class="roi-item">
+                    <div class="roi-value">AED 48M</div>
+                    <div class="roi-label">Total One-Time Investment</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-value">12-18 Months</div>
+                    <div class="roi-label">Payback Period</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-value">AED 38M</div>
+                    <div class="roi-label">Year 1 Operational Savings</div>
+                </div>
+                <div class="roi-item">
+                    <div class="roi-value">AED 323M</div>
+                    <div class="roi-label">5-Year Total Returns</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <h4 style="text-align: center; margin-bottom: 2rem;">Annual Savings Breakdown</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--success-green);">AED 20M</div>
+                        <div>No-Show Reduction (75% improvement)</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--success-green);">AED 11M</div>
+                        <div>Staff Productivity (30% improvement)</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--success-green);">AED 7M</div>
+                        <div>New Patient Revenue (15% increase)</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--success-green);">AED 8M</div>
+                        <div>Reduced Readmissions (40% decrease)</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--seha-gold);">AED 125M</div>
+                        <div>Regional Licensing (5 years)</div>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 15px; text-align: center;">
+                        <div style="font-size: 1.8rem; font-weight: bold; color: var(--seha-gold);">AED 10M</div>
+                        <div>Innovation Grants & Awards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 50/50 Partnership Section -->
+    <section class="partnership-section" id="partnership">
+        <div class="partnership-content">
+            <div style="text-align: center;">
+                <div class="partnership-badge">🚀 THE GAME-CHANGING 50/50 PARTNERSHIP MODEL</div>
+                <h2 style="font-size: 3.5rem; margin-bottom: 1rem;">From UAE Excellence to GCC Healthcare Empire</h2>
+                <p style="font-size: 1.5rem; margin-bottom: 3rem; opacity: 0.9;">
+                    SEHA doesn't just implement technology - SEHA BECOMES the technology leader<br>
+                    that shapes 150 million lives across the Gulf
+                </p>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 3rem; border-radius: 30px; margin-bottom: 4rem; text-align: center;">
+                <h3 style="font-size: 2.5rem; color: var(--seha-gold); margin-bottom: 2rem;">The Trillion Dirham Opportunity</h3>
+                <p style="font-size: 1.3rem; line-height: 2;">
+                    The GCC healthcare market will reach <strong>$135.5 billion by 2027</strong><br>
+                    Digital health spending alone exceeds <strong>$4.5 billion annually</strong><br>
+                    <span style="font-size: 1.5rem; color: var(--seha-gold);">SEHA can capture 5-10% of this market through our 50/50 partnership</span>
+                </p>
+            </div>
+
+            <div class="partnership-grid">
+                <div class="partnership-card">
+                    <h3 style="color: var(--seha-gold); font-size: 1.8rem; margin-bottom: 1.5rem;">📊 Year 1: Foundation</h3>
+                    <div class="revenue-stream">
+                        <h5>Saudi Arabia Contract</h5>
+                        <p style="font-size: 2rem; margin: 1rem 0;">AED 40M</p>
+                        <p>4x larger market than UAE</p>
+                        <p style="color: var(--seha-gold); margin-top: 1rem;">SEHA's 50%: AED 20M</p>
+                    </div>
+                </div>
+
+                <div class="partnership-card">
+                    <h3 style="color: var(--seha-gold); font-size: 1.8rem; margin-bottom: 1.5rem;">🚀 Year 2: Expansion</h3>
+                    <div class="revenue-stream">
+                        <h5>Multiple Markets</h5>
+                        <p>Kuwait: AED 15M</p>
+                        <p>Qatar: AED 20M</p>
+                        <p>Private Chains: AED 15M</p>
+                        <p style="color: var(--seha-gold); margin-top: 1rem;">SEHA's 50%: AED 25M</p>
+                    </div>
+                </div>
+
+                <div class="partnership-card">
+                    <h3 style="color: var(--seha-gold); font-size: 1.8rem; margin-bottom: 1.5rem;">💎 Years 3-5: Domination</h3>
+                    <div class="revenue-stream">
+                        <h5>Regional Leadership</h5>
+                        <p>Bahrain, Oman: AED 20M</p>
+                        <p>Egypt, Jordan: AED 30M</p>
+                        <p>Annual Licenses: AED 60M</p>
+                        <p style="color: var(--seha-gold); margin-top: 1rem;">SEHA's 50%: AED 55M</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <h3 style="font-size: 2.5rem; color: var(--seha-gold); margin-bottom: 2rem;">5-Year Partnership Returns</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px;">
+                        <p style="font-size: 3rem; font-weight: bold; color: var(--seha-gold);">AED 200-250M</p>
+                        <p>Gross Regional Revenue</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px;">
+                        <p style="font-size: 3rem; font-weight: bold; color: var(--seha-gold);">AED 100-125M</p>
+                        <p>SEHA's 50% Share</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 20px;">
+                        <p style="font-size: 3rem; font-weight: bold; color: var(--seha-gold);">625%</p>
+                        <p>ROI on Partnership</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 5rem;">
+                <h3 style="text-align: center; font-size: 2.5rem; color: var(--seha-gold); margin-bottom: 3rem;">Why This Changes Everything</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 3rem;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 20px;">
+                        <h4 style="color: var(--seha-gold); font-size: 1.5rem; margin-bottom: 1.5rem;">Traditional Approach ❌</h4>
+                        <ul style="list-style: none; line-height: 2.5;">
+                            <li>📉 Spend AED 48M</li>
+                            <li>📉 Improve operations</li>
+                            <li>📉 Hope for awards</li>
+                            <li>📉 End of story</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 20px;">
+                        <h4 style="color: var(--seha-gold); font-size: 1.5rem; margin-bottom: 1.5rem;">Partnership Approach ✅</h4>
+                        <ul style="list-style: none; line-height: 2.5;">
+                            <li>💰 Invest AED 48M</li>
+                            <li>💰 Earn AED 125M+ back</li>
+                            <li>🏆 Become regional leader</li>
+                            <li>🌟 Build lasting empire</li>
+                            <li>👑 Create sovereign wealth</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 5rem; background: rgba(255,255,255,0.1); padding: 3rem; border-radius: 30px;">
+                <h3 style="text-align: center; font-size: 2rem; color: var(--seha-gold); margin-bottom: 2rem;">The Strategic Multiplier Effect</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center;">
+                    <div>
+                        <p style="font-size: 3rem;">3-4x</p>
+                        <p>Every Dirham Returns</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 3rem;">10x</p>
+                        <p>Regional Patient Reach</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 3rem;">∞</p>
+                        <p>Innovation Value Created</p>
+                    </div>
+                    <div>
+                        <p style="font-size: 3rem;">#1</p>
+                        <p>Abu Dhabi's Global Position</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 5rem; text-align: center;">
+                <h3 style="font-size: 2.5rem; color: var(--seha-gold); margin-bottom: 2rem;">Joint Venture Structure</h3>
+                <h4 style="font-size: 1.8rem; margin-bottom: 3rem;">"SEHA Digital Health Ventures"</h4>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem; text-align: left;">
+                    <div class="partnership-card">
+                        <h4 style="color: var(--seha-gold); margin-bottom: 1.5rem;">SEHA Brings:</h4>
+                        <ul style="list-style: none; line-height: 2;">
+                            <li>✓ Government relationships across GCC</li>
+                            <li>✓ Clinical credibility and outcomes data</li>
+                            <li>✓ Reference site for demonstrations</li>
+                            <li>✓ C-suite access to health ministers</li>
+                            <li>✓ Brand power and regional trust</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="partnership-card">
+                        <h4 style="color: var(--seha-gold); margin-bottom: 1.5rem;">Partner Brings:</h4>
+                        <ul style="list-style: none; line-height: 2;">
+                            <li>✓ Complete technical platform</li>
+                            <li>✓ Implementation expertise</li>
+                            <li>✓ 24/7 operations capability</li>
+                            <li>✓ Continuous innovation</li>
+                            <li>✓ Regional customization</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 20px;">
+                    <h4 style="color: var(--seha-gold); margin-bottom: 1rem;">Revenue Split Model</h4>
+                    <p style="font-size: 1.2rem;">All revenues split 50/50: Licensing • Implementation • Support • Innovation • Training</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section class="demo-showcase">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">Experience the Magic Live</h2>
+        <p style="font-size: 1.3rem; margin-bottom: 3rem;">See how every interaction transforms healthcare delivery</p>
+        
+        <div class="demo-grid">
+            <div class="demo-item">
+                <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">🗣️ Multilingual Mastery</h4>
+                <p>"مرحبا، أحتاج موعد"<br>
+                "I need an appointment"<br>
+                "मुझे अपॉइंटमेंट चाहिए"<br>
+                <strong>All understood instantly!</strong></p>
+            </div>
+            
+            <div class="demo-item">
+                <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">⚡ Lightning Fast</h4>
+                <p>Average response time: <strong>0.3 seconds</strong><br>
+                Appointment booking: <strong>2 minutes</strong><br>
+                Lab result delivery: <strong>15 seconds</strong><br>
+                Insurance check: <strong>5 seconds</strong></p>
+            </div>
+            
+            <div class="demo-item">
+                <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">🧠 Intelligent Care</h4>
+                <p>"My chest hurts" → Immediate triage<br>
+                "Forgot my pills" → Instant refill<br>
+                "Baby has fever" → Photo assessment<br>
+                <strong>Smart responses every time!</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Timeline -->
+    <section id="timeline">
+        <h2 class="section-title">Your Journey to Healthcare Excellence</h2>
+        <p class="section-subtitle">A proven roadmap with guaranteed milestones</p>
+        
+        <div class="timeline-visual">
+            <div class="timeline-line"></div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <h4 style="color: var(--seha-blue); margin-bottom: 1rem;">Months 1-3: Foundation</h4>
+                    <ul class="feature-list">
+                        <li>Launch core WhatsApp platform</li>
+                        <li>5 languages activated</li>
+                        <li>Basic appointment booking live</li>
+                        <li>Insurance verification working</li>
+                        <li><strong>Expected: 25% adoption rate</strong></li>
+                    </ul>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <h4 style="color: var(--seha-blue); margin-bottom: 1rem;">Months 4-6: Expansion</h4>
+                    <ul class="feature-list">
+                        <li>15+ languages complete</li>
+                        <li>Chronic disease management active</li>
+                        <li>Staff tools deployed</li>
+                        <li>No-show AI predicting</li>
+                        <li><strong>Expected: 50% no-show reduction</strong></li>
+                    </ul>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <h4 style="color: var(--seha-blue); margin-bottom: 1rem;">Months 7-9: Excellence</h4>
+                    <ul class="feature-list">
+                        <li>Predictive health analytics live</li>
+                        <li>Full wearable integration</li>
+                        <li>Department AI assistants</li>
+                        <li>Mental health support 24/7</li>
+                        <li><strong>Expected: 75% patient satisfaction</strong></li>
+                    </ul>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+            
+            <div class="timeline-item animate-on-scroll">
+                <div class="timeline-content">
+                    <h4 style="color: var(--seha-blue); margin-bottom: 1rem;">Months 10-12: Innovation</h4>
+                    <ul class="feature-list">
+                        <li>Genomic integration complete</li>
+                        <li>Regional licensing ready</li>
+                        <li>Awards submission</li>
+                        <li>Saudi pilot launch</li>
+                        <li><strong>Expected: 90%+ satisfaction, ROI positive</strong></li>
+                    </ul>
+                </div>
+                <div class="timeline-marker"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="decision" class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Your Legacy Awaits</h2>
+            <p style="font-size: 1.5rem; margin-bottom: 2rem;">
+                In 10 years, when every person in the Gulf receives world-class healthcare through their phone,<br>
+                when SEHA is synonymous with innovation, when 150 million lives are healthier...<br>
+                <strong>That transformation starts with your decision today.</strong>
+            </p>
+            
+            <div style="background: rgba(255,255,255,0.1); padding: 3rem; border-radius: 20px; margin: 3rem 0;">
+                <h3 style="font-size: 2rem; margin-bottom: 2rem;">What We're Really Building</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left;">
+                    <div>
+                        <h4 style="color: var(--seha-gold); margin-bottom: 1rem;">For Patients</h4>
+                        <ul style="list-style: none; line-height: 2;">
+                            <li>✓ Healthcare in their language</li>
+                            <li>✓ 24/7 medical support</li>
+                            <li>✓ Preventive care that works</li>
+                            <li>✓ Dignity and respect</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--seha-gold); margin-bottom: 1rem;">For SEHA</h4>
+                        <ul style="list-style: none; line-height: 2;">
+                            <li>✓ Regional market leader</li>
+                            <li>✓ AED 323M returns</li>
+                            <li>✓ Global recognition</li>
+                            <li>✓ Innovation legacy</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--seha-gold); margin-bottom: 1rem;">For UAE</h4>
+                        <ul style="list-style: none; line-height: 2;">
+                            <li>✓ Healthcare tech hub</li>
+                            <li>✓ Export economy growth</li>
+                            <li>✓ Global leadership</li>
+                            <li>✓ Sovereign wealth creation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: rgba(244, 185, 66, 0.2); padding: 3rem; border-radius: 30px; margin: 3rem 0;">
+                <h3 style="font-size: 2.5rem; color: var(--seha-gold); margin-bottom: 2rem;">The Ultimate Question</h3>
+                <p style="font-size: 1.8rem; line-height: 1.8;">
+                    Do you want SEHA to be a world-class healthcare provider,<br>
+                    or do you want SEHA to be THE company that enables<br>
+                    world-class healthcare across the entire region?
+                </p>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">
+                    Transform Healthcare Today<br>
+                    <small style="font-weight: normal;">Approve AED 48M Investment</small>
+                </a>
+            </div>
+            
+            <p style="margin-top: 3rem; font-size: 1.1rem;">
+                "Together, we don't just transform healthcare.<br>
+                We own the future of healthcare in the Gulf."
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Number animation
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-number, .impact-number, .roi-value');
+            numbers.forEach(num => {
+                const finalValue = num.textContent;
+                const hasPercentage = finalValue.includes('%');
+                const hasM = finalValue.includes('M');
+                const hasPlus = finalValue.includes('+');
+                const numericValue = parseInt(finalValue.replace(/[^0-9]/g, ''));
+                
+                if (!isNaN(numericValue)) {
+                    let current = 0;
+                    const increment = numericValue / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= numericValue) {
+                            current = numericValue;
+                            clearInterval(timer);
+                            if (hasPercentage) {
+                                num.textContent = current + '%' + (hasPlus ? '+' : '');
+                            } else if (hasM) {
+                                num.textContent = current + 'M';
+                            } else if (finalValue.includes('-')) {
+                                // Handle range values like "12-18"
+                                num.textContent = finalValue;
+                            } else {
+                                num.textContent = current.toLocaleString();
+                            }
+                        } else {
+                            if (hasPercentage) {
+                                num.textContent = Math.floor(current) + '%';
+                            } else if (hasM) {
+                                num.textContent = Math.floor(current) + 'M';
+                            } else {
+                                num.textContent = Math.floor(current).toLocaleString();
+                            }
+                        }
+                    }, 30);
+                }
+            });
+        }
+
+        // Trigger number animation when hero section is visible
+        const heroObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    heroObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        heroObserver.observe(document.querySelector('.hero'));
+    </script>
+</body>
+</html>
